@@ -2,6 +2,7 @@ import hashlib
 import os
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -95,6 +96,10 @@ def estimate_chunks(path: Path) -> int:
 
 
 def sync_articles() -> None:
+    local_timezone = timezone(timedelta(hours=7))
+    started_at = datetime.now(local_timezone).strftime("%Y-%m-%d %H:%M:%S %Z%z")
+    print(f"[Sync started] {started_at}")
+
     if not ARTICLES_DIR.exists():
         print(f"Articles folder not found: {ARTICLES_DIR}")
         return
@@ -161,6 +166,7 @@ def sync_articles() -> None:
             print(f"[FAILED]  {rel_path} -> {exc}")
 
     print("\n--- Sync Summary ---")
+    print(f"Completed at: {datetime.now(local_timezone).strftime('%Y-%m-%d %H:%M:%S %Z%z')}")
     print(f"Files: {len(md_files)} | added: {added} | updated: {updated} | skipped: {skipped} | failed: {failed}")
     print(f"Estimated chunks embedded this run: {total_chunks}")
 
