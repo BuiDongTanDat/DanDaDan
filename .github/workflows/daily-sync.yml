@@ -1,0 +1,43 @@
+name: Daily Article Store Sync
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: daily-article-store-sync
+  cancel-in-progress: false
+
+jobs:
+  article-store-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t article-store-sync .
+
+      - name: Run daily article store sync job
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STORE_DISPLAY_NAME: ${{ vars.STORE_DISPLAY_NAME || 'article-store' }}
+        run: |
+          set -o pipefail
+          docker run --rm \
+            -e GEMINI_API_KEY="$GEMINI_API_KEY" \
+            -e API_KEY="$GEMINI_API_KEY" \
+            -e STORE_DISPLAY_NAME="$STORE_DISPLAY_NAME" \
+            article-store-sync 2>&1 | tee sync-log.txt
+
+      - name: Upload last run log artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: article-store-sync-log
+          path: sync-log.txt
+          if-no-files-found: warn
+          retention-days: 14
