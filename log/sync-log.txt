@@ -1,0 +1,24 @@
+[Main] Scraping articles...
+Fetched 40 articles from https://support.optisigns.com
+Saved 40 Markdown files to /app/articles
+
+[Main] Syncing articles to Gemini File Search Store...
+[Sync started] 2026-12-25 12:56:11 UTC+07:00+0700
+Using store: fileSearchStores/articlestore-rrwypr2223gw
+[ADDED]   chromeos-pwa-instructions-49039295567891.md
+[ADDED]   connect-cisco-webex-rooms-to-optisigns-digital-signage-51343184586643.md
+[ADDED]   connect-zoom-rooms-to-optisigns-digital-signage-52069065128723.md
+[ADDED]   how-to-set-up-an-outlook-calendar-app-with-shared-permissions-45619214182803.md
+[ADDED]   how-to-use-the-google-ads-dashboard-app-48751096814995.md
+[ADDED]   how-to-use-the-google-search-console-app-48656950622227.md
+[ADDED]   how-to-use-the-youtube-dashboard-app-48626115821459.md
+[ADDED]   operational-schedule-troubleshooting-48241081473043.md
+[ADDED]   room-integrations-turn-your-meeting-rooms-into-digital-signage-52113036672403.md
+[ADDED]   using-an-enterprise-network-802-1x-with-optisigns-44890229616403.md
+
+--- Sync Summary ---
+Completed at: 2026-12-25 12:56:42 UTC+07:00+0700
+Files: 40 | added: 10 | updated: 0 | skipped: 30 | failed: 0
+Estimated chunks embedded this run: 29
+
+[Main] Completed!

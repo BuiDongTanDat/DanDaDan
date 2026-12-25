@@ -51,6 +51,8 @@ https://github.com/BuiDongTanDat/DanDaDan/actions/workflows/daily-sync.yml
 
 The job runs the scraper, checks for changes using SHA-256, and uploads only the delta. Logs from the latest run are saved in the `article-store-sync-log` artifact.
 
+View the example log: [sync-log.txt](log/sync-log.txt)
+
 ## Screenshot Results
 - Screenshot showing articles sync:
 
